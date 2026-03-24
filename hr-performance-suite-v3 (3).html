@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HR Performance Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F4F2ED;min-height:100vh;color:#111827}
+button,input,textarea,select{font-family:'DM Sans',sans-serif}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:#CCC9BF;border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ── Topbar ── */
+#topbar{position:sticky;top:0;z-index:300;background:#fff;border-bottom:1px solid #E5E2D9;height:54px;display:flex;align-items:center;padding:0 18px;gap:10px}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:#0F2744;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:700;color:#0F2744;white-space:nowrap}
+.top-tabs{display:flex;gap:1px;background:#F4F2ED;border-radius:8px;padding:2px;margin-left:8px;flex-shrink:0}
+.top-tab{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;border:none;background:transparent;color:#6B7280;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.top-tab.active{background:#fff;color:#0F2744;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.persona-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.persona-select-wrap{position:relative;display:flex;align-items:center;gap:6px;background:#F4F2ED;border:1px solid #E5E2D9;border-radius:20px;padding:4px 10px 4px 6px;cursor:pointer}
+.persona-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.persona-label{font-size:11px;font-weight:600;color:#374151;white-space:nowrap}
+.persona-select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;border:none;background:none}
+.viewing-as-badge{display:flex;align-items:center;gap:5px;background:#FEF3C7;border:1px solid #FCD34D;border-radius:16px;padding:3px 10px;font-size:11px;font-weight:600;color:#92400E}
+
+/* ── Persona banner ── */
+#persona-banner{background:#FFFBEB;border-bottom:1px solid #FCD34D;padding:7px 18px;display:flex;align-items:center;gap:8px;font-size:12px;color:#92400E}
+
+/* ── Layout ── */
+#main{max-width:1300px;margin:0 auto;padding:16px 18px;display:grid;grid-template-columns:1fr 400px;gap:16px}
+@media(max-width:880px){#main{grid-template-columns:1fr}}
+.left-col,.right-col{display:flex;flex-direction:column;gap:12px}
+
+/* ── Cards ── */
+.card{background:#fff;border:1px solid #E5E2D9;border-radius:16px;padding:15px 17px}
+.card-sm{background:#fff;border:1px solid #E5E2D9;border-radius:12px;padding:11px 14px}
+.card-title{font-size:13px;font-weight:700;color:#111827;margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.card-title .ct-right{font-size:11px;font-weight:500;color:#9CA3AF;margin-left:auto}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:10.5px;font-weight:500;white-space:nowrap}
+.b-blue{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.b-teal{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
+.b-purple{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE}
+.b-coral{background:#FFF7ED;color:#9A3412;border:1px solid #FED7AA}
+.b-amber{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+.b-gray{background:#F9FAFB;color:#374151;border:1px solid #E5E7EB}
+.b-red{background:#FEF2F2;color:#991B1B;border:1px solid #FEE2E2}
+.b-indigo{background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE}
+.b-green{background:#F0FDF4;color:#166534;border:1px solid #86EFAC}
+.b-orange{background:#FFF7ED;color:#C2410C;border:1px solid #FDBA74}
+
+/* ── Chat ── */
+#chat-wrap{background:#fff;border:1px solid #E5E2D9;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#chat-msgs{overflow-y:auto;padding:13px 15px;min-height:240px;max-height:360px}
+.bw{display:flex;gap:7px;margin-bottom:9px;align-items:flex-end}
+.bw.u{flex-direction:row-reverse}
+.bav{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.bav.ai{background:#E8F4FD;color:#1D4ED8}
+.bav.u{background:#0F2744;color:#fff}
+.bbl{max-width:80%;padding:8px 12px;font-size:12.5px;line-height:1.6;white-space:pre-wrap}
+.bbl.ai{background:#F8F9FB;color:#1C2B3A;border-radius:11px 11px 11px 3px}
+.bbl.u{background:#0F2744;color:#fff;border-radius:11px 11px 3px 11px}
+.cur{opacity:.5;animation:blink .8s infinite}
+@keyframes blink{0%,100%{opacity:.5}50%{opacity:0}}
+#chips-row{padding:0 13px 9px;display:flex;gap:5px;flex-wrap:wrap}
+.chip{padding:3px 9px;border-radius:14px;font-size:11px;font-weight:500;border:none;cursor:pointer;transition:opacity .15s}
+.chip:hover{opacity:.75}
+.chip-a{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.chip-b{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE}
+#input-row{padding:9px 13px;border-top:1px solid #F0EDE4;display:flex;gap:7px;align-items:flex-end}
+#chat-inp{flex:1;resize:none;border:1px solid #E5E2D9;border-radius:9px;padding:7px 10px;font-size:12.5px;outline:none;line-height:1.5;max-height:88px;background:#FAFAF8}
+#chat-inp:focus{border-color:#0F2744}
+#send-btn{width:32px;height:32px;border-radius:8px;border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+#send-btn.on{background:#0F2744;cursor:pointer}
+#send-btn.off{background:#E5E2D9;cursor:not-allowed}
+
+/* ── Goal items ── */
+.goal-item{border:1px solid #E5E2D9;border-radius:11px;padding:10px 13px;margin-bottom:7px;cursor:pointer;transition:all .15s}
+.goal-item:hover{border-color:#9CA3AF}
+.goal-item.sel{border-color:#0F2744;box-shadow:0 0 0 2px #E8F0FE}
+.goal-item.cascaded{border-color:#7C3AED;background:#FAFAF8}
+.gi-chk{width:17px;height:17px;border-radius:4px;border:1.5px solid #D1D5DB;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.gi-chk.on{background:#0F2744;border-color:#0F2744}
+.gi-title{font-size:13px;font-weight:600;color:#111827}
+.gi-desc{font-size:12px;color:#6B7280;line-height:1.5;margin-top:3px}
+.gi-detail{margin-top:9px;padding-top:9px;padding-left:25px;border-top:1px solid #F3F4F6;display:none}
+.gi-actions{display:flex;align-items:center;justify-content:space-between;margin-top:7px;padding-left:25px}
+.tog-btn{background:none;border:none;font-size:11px;color:#9CA3AF;cursor:pointer;padding:0}
+.ic-btn{border:none;border-radius:6px;padding:4px 7px;cursor:pointer;display:flex;align-items:center}
+.ic-edit{background:#EFF6FF;color:#1D4ED8}
+.ic-del{background:#FEF2F2;color:#991B1B}
+
+/* ── Cascade panel ── */
+.cascade-panel{border:1px solid #DDD6FE;border-radius:12px;padding:13px 15px;background:#FAFAF8;margin-top:10px}
+.cascade-title{font-size:12.5px;font-weight:700;color:#4C1D95;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.cascade-section-label{font-size:11px;font-weight:600;color:#6B7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.dr-toggle-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;border:1px solid #E5E2D9;cursor:pointer;margin-bottom:5px;transition:all .12s;background:#fff}
+.dr-toggle-row:hover{border-color:#9CA3AF}
+.dr-toggle-row.sel{border-color:#7C3AED;background:#F5F3FF}
+.dr-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.mini-chk{width:15px;height:15px;border-radius:4px;border:1.5px solid #D1D5DB;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.mini-chk.on{background:#7C3AED;border-color:#7C3AED}
+.cascade-preview{border:1px solid #DDD6FE;border-radius:9px;margin-top:10px;overflow:hidden}
+.cp-header{background:#F5F3FF;padding:7px 11px;font-size:11px;font-weight:700;color:#4C1D95;display:flex;align-items:center;gap:5px}
+.cp-goal-row{padding:8px 11px;border-top:1px solid #EDE9FE}
+.cp-goal-title{font-size:12px;font-weight:600;color:#111827}
+.cp-goal-desc{font-size:11.5px;color:#6B7280;margin-top:2px;line-height:1.45}
+.cp-goal-kpi{font-size:11px;color:#166534;margin-top:4px}
+
+/* ── Score rings ── */
+.rings-row{display:flex;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.ring-item{text-align:center}
+.ring-lbl{font-size:10px;color:#9CA3AF;margin-top:2px}
+
+/* ── Feedback cards ── */
+.fb-card{border:1px solid #E5E2D9;border-radius:11px;padding:12px 14px;margin-bottom:9px;transition:box-shadow .15s}
+.fb-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.fb-header{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.fb-person{font-size:13px;font-weight:600}
+.fb-meta{font-size:11px;color:#9CA3AF}
+.fb-text{font-size:12.5px;color:#374151;line-height:1.6;margin-bottom:7px}
+.stars{display:flex;gap:2px}
+.star-on{color:#F59E0B;font-size:13px}
+.star-off{color:#E5E7EB;font-size:13px}
+.comp-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.goal-link{font-size:11px;color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:5px;padding:2px 7px;display:inline-flex;align-items:center;gap:3px}
+
+/* ── Forms ── */
+.form-label{font-size:11.5px;font-weight:600;color:#374151;display:block;margin-bottom:4px;margin-top:11px}
+.form-input{width:100%;padding:7px 10px;border-radius:8px;border:1px solid #E5E2D9;font-size:12.5px;outline:none;background:#FAFAF8}
+.form-input:focus{border-color:#0F2744}
+.form-textarea{width:100%;padding:7px 10px;border-radius:8px;border:1px solid #E5E2D9;font-size:12.5px;outline:none;resize:vertical;min-height:68px;background:#FAFAF8;line-height:1.5}
+.form-textarea:focus{border-color:#0F2744}
+.form-select{width:100%;padding:7px 10px;border-radius:8px;border:1px solid #E5E2D9;font-size:12.5px;outline:none;background:#FAFAF8}
+.star-picker{display:flex;gap:5px;margin-top:4px}
+.sp-star{font-size:22px;cursor:pointer;color:#E5E7EB;transition:color .1s;user-select:none}
+.sp-star.lit{color:#F59E0B}
+.comp-picker{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.cp-tag{padding:3px 9px;border-radius:14px;font-size:11px;font-weight:500;border:1.5px solid #E5E2D9;background:#F9FAFB;color:#6B7280;cursor:pointer;transition:all .12s}
+.cp-tag.on{border-color:#6D28D9;background:#F5F3FF;color:#6D28D9}
+
+/* ── Buttons ── */
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 0;border-radius:9px;background:#0F2744;color:#fff;border:none;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s;margin-top:9px}
+.btn-primary:hover{background:#1a3a5c}
+.btn-primary:disabled{background:#9CA3AF;cursor:not-allowed}
+.btn-purple{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 0;border-radius:9px;background:#7C3AED;color:#fff;border:none;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s;margin-top:8px}
+.btn-purple:hover{background:#6D28D9}
+.btn-purple:disabled{background:#9CA3AF;cursor:not-allowed}
+.btn-sec{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 0;border-radius:9px;background:#F4F2ED;color:#374151;border:1px solid #E5E2D9;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:7px}
+.btn-sm{padding:5px 11px;border-radius:7px;font-size:11.5px;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btn-sm-p{background:#0F2744;color:#fff}
+.btn-sm-s{background:#F4F2ED;color:#374151;border:1px solid #E5E2D9}
+.btn-sm-purple{background:#7C3AED;color:#fff}
+
+/* ── Person picker grid ── */
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.pp-item{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;border:1px solid #E5E2D9;cursor:pointer;transition:all .12s;background:#FAFAF8}
+.pp-item:hover{border-color:#9CA3AF}
+.pp-item.sel{border-color:#0F2744;background:#EFF6FF}
+.pp-chk{width:15px;height:15px;border-radius:3px;border:1.5px solid #D1D5DB;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.pp-chk.on{background:#0F2744;border-color:#0F2744}
+
+/* ── DR summary ── */
+.dr-summary{border:1px solid #E5E2D9;border-radius:11px;padding:11px 14px;margin-bottom:9px}
+.dr-name-row{font-size:13px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.dr-stat-row{display:flex;gap:7px;margin-bottom:7px}
+.dr-stat{flex:1;background:#F9FAFB;border-radius:7px;padding:6px 8px;text-align:center}
+.dr-stat-val{font-size:17px;font-weight:700;color:#0F2744}
+.dr-stat-lbl{font-size:10px;color:#9CA3AF;margin-top:1px}
+.dr-comment{padding:6px 0;border-top:1px solid #F3F4F6;display:flex;gap:7px;align-items:flex-start}
+
+/* ── Stat strip ── */
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.stat-box{background:#fff;border:1px solid #E5E2D9;border-radius:9px;padding:9px 11px;text-align:center}
+.stat-val{font-size:21px;font-weight:700;color:#0F2744}
+.stat-lbl{font-size:10px;color:#9CA3AF;margin-top:1px}
+
+/* ── Req card ── */
+.req-card{border:1px solid #E5E2D9;border-radius:10px;padding:9px 12px;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.req-info{flex:1}
+.req-name{font-size:12.5px;font-weight:600}
+.req-meta{font-size:11px;color:#9CA3AF;margin-top:1px}
+
+/* ── Modal ── */
+#modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;z-index:900;padding:14px}
+#modal-bg.open{display:flex}
+#modal-box{background:#fff;border-radius:17px;padding:22px;width:min(560px,100%);max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.22)}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-title{font-size:14px;font-weight:700}
+.modal-close{background:none;border:none;font-size:17px;color:#9CA3AF;cursor:pointer}
+.field-label{display:block;font-size:11.5px;font-weight:600;color:#374151;margin-bottom:4px;margin-top:11px}
+.field-input{display:block;width:100%;padding:7px 10px;border-radius:8px;border:1px solid #E5E2D9;font-size:12.5px;outline:none;font-family:'DM Sans',sans-serif;background:#FAFAF8}
+.field-input:focus{border-color:#0F2744}
+
+/* ── Success ── */
+.success-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:11px;padding:16px;text-align:center;margin-bottom:11px}
+.success-icon{font-size:26px;margin-bottom:5px}
+.success-title{font-size:13.5px;font-weight:700;color:#166534}
+.success-sub{font-size:12px;color:#6B7280;margin-top:3px}
+
+/* ── Demo banner ── */
+.demo-bar{background:linear-gradient(90deg,#EFF6FF,#F5F3FF);border:1px solid #BFDBFE;border-radius:9px;padding:8px 12px;font-size:12px;color:#1D4ED8;display:flex;align-items:center;gap:7px}
+
+/* ── Empty ── */
+.empty{border:1px dashed #D1D5DB;border-radius:11px;padding:26px 18px;text-align:center;background:#FAFAF8}
+.empty-txt{font-size:13px;color:#9CA3AF;margin-top:7px}
+
+/* ── Read-only overlay hint ── */
+.ro-hint{font-size:11px;color:#92400E;background:#FFFBEB;border:1px solid #FCD34D;border-radius:7px;padding:5px 10px;display:flex;align-items:center;gap:5px;margin-bottom:10px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeIn .2s ease}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="logo-mark">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+  </div>
+  <span class="logo-text">PeopleOS</span>
+
+  <div class="top-tabs" id="top-tabs">
+    <button class="top-tab active" onclick="switchModule('goals')">Goals</button>
+    <button class="top-tab" onclick="switchModule('give')">Give Feedback</button>
+    <button class="top-tab" onclick="switchModule('request')">Request Feedback</button>
+    <button class="top-tab" onclick="switchModule('my-feedback')">My Feedback</button>
+    <button class="top-tab" onclick="switchModule('team-feedback')">Team View</button>
+  </div>
+
+  <div class="persona-wrap">
+    <div id="viewing-as-badge" style="display:none" class="viewing-as-badge">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Viewing as <strong id="viewing-as-name"></strong>
+    </div>
+    <div class="persona-select-wrap">
+      <div class="persona-av" id="active-av" style="background:#EFF6FF;color:#1D4ED8">PN</div>
+      <span class="persona-label" id="active-label">Priya Nair</span>
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      <select id="persona-select" class="persona-select" onchange="onPersonaChange(this.value)">
+        <!-- populated by JS -->
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONA BANNER -->
+<div id="persona-banner" style="display:none">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+  <span id="banner-text"></span>
+  <button onclick="exitViewAs()" style="margin-left:auto;background:#FCD34D;border:none;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;color:#78350F;cursor:pointer">Exit view →</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="left-col" id="left-col"></div>
+  <div class="right-col" id="right-col"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-bg" onclick="closeMdl(event)">
+  <div id="modal-box"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════════════════════
+const COMPANY = [
+  {id:1, name:"Priya Nair",   role:"Senior Product Analyst", dept:"Growth",   level:"L5", managerId:2,  av:"PN", avc:"#EFF6FF", avt:"#1D4ED8", isManager:false},
+  {id:2, name:"Rohan Mehta",  role:"Analytics Manager",      dept:"Growth",   level:"L7", managerId:9,  av:"RM", avc:"#F0FDF4", avt:"#166534", isManager:true},
+  {id:3, name:"Arjun Kapoor", role:"Product Analyst",        dept:"Growth",   level:"L3", managerId:2,  av:"AK", avc:"#FFF7ED", avt:"#9A3412", isManager:false},
+  {id:4, name:"Sana Mirza",   role:"Data Analyst",           dept:"Growth",   level:"L3", managerId:2,  av:"SM", avc:"#F5F3FF", avt:"#6D28D9", isManager:false},
+  {id:5, name:"Vivek Sharma", role:"Junior Analyst",         dept:"Growth",   level:"L2", managerId:2,  av:"VS", avc:"#FFFBEB", avt:"#92400E", isManager:false},
+  {id:6, name:"Nisha Patel",  role:"Product Manager",        dept:"Product",  level:"L5", managerId:9,  av:"NP", avc:"#FEF2F2", avt:"#991B1B", isManager:false},
+  {id:7, name:"Dev Anand",    role:"Data Scientist",         dept:"Platform", level:"L4", managerId:9,  av:"DA", avc:"#EEF2FF", avt:"#3730A3", isManager:false},
+  {id:8, name:"Tara Joshi",   role:"Senior Engineer",        dept:"Platform", level:"L5", managerId:9,  av:"TJ", avc:"#E8F4FD", avt:"#0369A1", isManager:false},
+  {id:9, name:"Zara Singh",   role:"Head of Analytics",      dept:"Growth",   level:"L9", managerId:null,av:"ZS",avc:"#F0FDF4", avt:"#166534", isManager:true},
+];
+
+const COMPETENCIES = ["Leadership","Execution","Communication","Strategic Thinking","Collaboration","Data-Driven","Innovation","Ownership","Stakeholder Mgmt","Mentoring"];
+
+// Large goal pool for "add N more" (fix #1, #3)
+const GOAL_POOL = [
+  {id:"gp1",title:"A/B testing measurement framework",      desc:"Consistent experiment measurement across product squads.",                       kpi:"3 squads, 6 tests by Q3",          ent:"Drive 20% revenue growth",        mgr:"Build experimentation culture",   source:"goal library"},
+  {id:"gp2",title:"Drive self-service analytics adoption",  desc:"Reduce ad hoc requests by enabling stakeholder-led data access.",               kpi:"30% reduction by Q4",              ent:"Improve customer retention 15%",  mgr:"Increase analytics adoption",     source:"goal library"},
+  {id:"gp3",title:"Deliver quarterly business reviews",     desc:"Lead end-to-end QBR preparation with decision-ready insights.",                 kpi:"4 QBRs, ≥4.2/5 satisfaction",     ent:"Scale platform efficiency",       mgr:"Deliver reliable QBRs",           source:"goal library"},
+  {id:"gp4",title:"Experimentation-led decision culture",   desc:"Embed hypothesis-driven experiments into planning routines.",                   kpi:"6 experiment decisions by Q4",     ent:"Drive 20% revenue growth",        mgr:"Build experimentation culture",   source:"goal library"},
+  {id:"gp5",title:"Data quality & pipeline reliability",    desc:"Reduce data incidents and improve pipeline SLA with engineering.",              kpi:"40% fewer incidents; 99.5% SLA",   ent:"Scale platform efficiency",       mgr:"Build experimentation culture",   source:"AI generated"},
+  {id:"gp6",title:"Develop team analytics capability",      desc:"Run structured upskilling on SQL, dashboards, and communication.",              kpi:"100% team complete 2 modules; +20% peer review", ent:"Improve customer retention 15%", mgr:"Increase analytics adoption", source:"AI generated"},
+  {id:"gp7",title:"Build a unified metrics taxonomy",       desc:"Define and publish a single source of truth for all core business metrics.",    kpi:"Taxonomy adopted by 4 teams by Q3",ent:"Scale platform efficiency",       mgr:"Deliver reliable QBRs",           source:"AI generated"},
+  {id:"gp8",title:"Automate recurring reporting workload",  desc:"Reduce manual report generation by automating key dashboards and alerts.",      kpi:"60% of recurring reports automated by Q4", ent:"Scale platform efficiency", mgr:"Increase analytics adoption",     source:"AI generated"},
+  {id:"gp9",title:"Improve cross-team data governance",     desc:"Establish data ownership, access policies, and quality standards cross-team.",  kpi:"Governance framework ratified by 3 leads by Q2", ent:"Drive 20% revenue growth", mgr:"Build experimentation culture", source:"AI generated"},
+  {id:"gp10",title:"Grow stakeholder data literacy",        desc:"Run monthly data literacy sessions for non-technical product and marketing leads.",kpi:"8 sessions delivered; NPS ≥60 by Q4",ent:"Improve customer retention 15%",mgr:"Increase analytics adoption",    source:"AI generated"},
+  {id:"gp11",title:"Productionise ML model monitoring",     desc:"Build monitoring and alerting for production ML models to catch drift early.",  kpi:"3 models monitored with automated alerts by Q3", ent:"Scale platform efficiency", mgr:"Build experimentation culture", source:"AI generated"},
+  {id:"gp12",title:"Define north-star metric framework",    desc:"Lead alignment across product and analytics on a single north-star metric.",    kpi:"Framework adopted; reviewed in 2 board QBRs by Q4", ent:"Drive 20% revenue growth", mgr:"Deliver reliable QBRs",        source:"AI generated"},
+];
+
+// Per-user goal drafts (shared mutable state — fix #10: cascade writes here)
+const userGoalDrafts = {
+  1: [0,1,2,3].map(i=>({...GOAL_POOL[i], selected:false, expanded:false})),
+  2: [0,1,2,3].map(i=>({...GOAL_POOL[i], selected:false, expanded:false})),
+  3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [],
+};
+
+// Feedback DB
+let feedbackDB = [
+  {id:"f1",fromId:3,toId:1,date:"2025-04-12",rating:4,comps:["Execution","Data-Driven","Collaboration"],  goalId:"gp1",text:"Priya's framework rollout was thorough and made adoption straightforward for our squad. More async docs would help going forward."},
+  {id:"f2",fromId:6,toId:1,date:"2025-04-08",rating:5,comps:["Strategic Thinking","Communication","Ownership"],goalId:"gp3",text:"The QBR Priya led was the most insight-driven we've had this year. Her ability to distil complex data into executive narratives is exceptional."},
+  {id:"f3",fromId:7,toId:1,date:"2025-03-29",rating:4,comps:["Collaboration","Innovation"],                goalId:"gp2",text:"Really appreciated how Priya engaged the Platform team early. The shared dashboard saved a lot of redundant work."},
+  {id:"f4",fromId:8,toId:1,date:"2025-03-15",rating:3,comps:["Stakeholder Mgmt","Communication"],          goalId:"gp2",text:"Good analysis work but stakeholder comms on the rollout timeline were unclear early on. Improved significantly after the sync though."},
+  {id:"f5",fromId:1,toId:3,date:"2025-04-10",rating:4,comps:["Execution","Data-Driven"],                   goalId:"gp1",text:"Arjun has been reliable in supporting test instrumentation. He's building good instincts — encourage more ownership of the end-to-end narrative."},
+  {id:"f6",fromId:6,toId:3,date:"2025-04-05",rating:3,comps:["Communication","Collaboration"],             goalId:"gp2",text:"Solid technical work. Communication in cross-team settings could be more proactive — updates on shared deliverables sometimes need chasing."},
+  {id:"f7",fromId:1,toId:4,date:"2025-04-11",rating:5,comps:["Stakeholder Mgmt","Execution","Ownership"],  goalId:"gp3",text:"Sana's QBR data prep was flawless — zero errors and ahead of schedule. Her stakeholder management has matured significantly this cycle."},
+  {id:"f8",fromId:7,toId:4,date:"2025-03-28",rating:4,comps:["Collaboration","Data-Driven"],               goalId:null, text:"Sana is a great collaborator. Would love to see her step up on mentoring the junior members."},
+  {id:"f9",fromId:1,toId:5,date:"2025-04-09",rating:3,comps:["Execution"],                                 goalId:"gp1",text:"Vivek is making progress on tracking tasks. Needs more structure and initiative on documentation. Strong potential — needs coaching on ownership."},
+];
+let feedbackRequests = [
+  {id:"r1",fromId:1,toId:6,goalId:"gp3",message:"I'd value your perspective on my QBR delivery and stakeholder communication this quarter.",status:"pending",  date:"2025-04-14"},
+  {id:"r2",fromId:1,toId:7,goalId:"gp2",message:"Would love your thoughts on the Platform collaboration for the self-service rollout.",    status:"completed",date:"2025-04-10"},
+  {id:"r3",fromId:1,toId:8,goalId:"gp1",message:"Please share feedback on our cross-functional A/B testing framework work.",              status:"completed",date:"2025-04-01"},
+];
+
+// ══════════════════════════════════════════════════════════════════════════════
+// APP STATE
+// ══════════════════════════════════════════════════════════════════════════════
+let loggedInUserId = 1;    // the real logged-in user (never changes within a session)
+let viewingAsId    = 1;    // the persona currently being viewed (may differ for managers)
+let currentModule  = "goals";
+let chatMessages   = [{role:"ai",content:"Hi Priya 👋 I'm your HR copilot. I can help with goals, giving or requesting feedback, and reviewing summaries. What would you like to do?"}];
+let chatLoading    = false;
+
+// Give-feedback form state (stored in object so re-renders don't lose values — fix #5, #6)
+let fbForm = {toId:null, rating:0, hoverRating:0, comps:[], goalId:"", text:"", submitted:false, searchQ:""};
+// Request-feedback form state
+let reqForm = {toIds:[], goalId:"", message:"", submitted:false};
+// Cascade state
+let cascadeState = {selectedGoalIds:new Set(), selectedDRIds:new Set(), previewing:false, confirmed:false};
+// Goal scores / rationale
+let goalScores = null, goalRationale = null;
+
+// ══════════════════════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════════════════════
+function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function me(){return COMPANY.find(c=>c.id===loggedInUserId);}
+function viewingAs(){return COMPANY.find(c=>c.id===viewingAsId);}
+function person(id){return COMPANY.find(c=>c.id===id);}
+function myDRs(){return COMPANY.filter(c=>c.managerId===loggedInUserId);}
+function isReadOnly(){return viewingAsId !== loggedInUserId;}
+function currentGoals(){return userGoalDrafts[viewingAsId]||[];}
+function setCurrentGoals(arr){userGoalDrafts[viewingAsId]=arr;}
+function feedbackFor(uid){return feedbackDB.filter(f=>f.toId===uid);}
+function feedbackBy(uid){return feedbackDB.filter(f=>f.fromId===uid);}
+function avgRating(arr){return arr.length?(arr.reduce((s,f)=>s+f.rating,0)/arr.length).toFixed(1):'—';}
+function topComps(arr,n=4){const m={};arr.forEach(f=>f.comps.forEach(c=>{m[c]=(m[c]||0)+1;}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0]);}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function poolNotInDraft(viewId){
+  const ids=new Set((userGoalDrafts[viewId]||[]).map(g=>g.id));
+  return GOAL_POOL.filter(g=>!ids.has(g.id));
+}
+
+function ico(name,sz=15,col='currentColor'){
+  const p={
+    check:'M20 6 9 17l-5-5',send:'M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z',
+    edit:'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z',
+    trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',
+    plus:'M12 5v14M5 12h14',star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+    msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+    bell:'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0',
+    users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+    link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+    down:'M6 9l6 6 6-6',x:'M18 6 6 18M6 6l12 12',
+    submit:'M5 12h14M12 5l7 7-7 7',
+    sparkle:'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z',
+    clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+    cascade:'M8 18h8M8 12h8M12 6v12M4 18v-2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2',
+    eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0',
+    lock:'M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zM7 11V7a5 5 0 0 1 10 0v4',
+  };
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${p[name]}"/></svg>`;
+}
+function avHtml(p,sz=28){
+  if(!p)return'';
+  return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${p.avc};color:${p.avt};display:flex;align-items:center;justify-content:center;font-size:${Math.max(9,Math.floor(sz*.35))}px;font-weight:700;flex-shrink:0">${p.av}</div>`;
+}
+function starsHtml(n){return `<div class="stars">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'star-on':'star-off'}">★</span>`).join('')}</div>`;}
+function badge(t,c){return `<span class="badge b-${c}">${esc(t)}</span>`;}
+function compBadge(c){const cols=['blue','teal','purple','coral','amber','indigo','gray'];return badge(c,cols[COMPETENCIES.indexOf(c)%cols.length]||'gray');}
+function ring(val,lbl,col,tc){
+  const r=20,circ=2*Math.PI*r,dash=(val/10)*circ;
+  return `<div class="ring-item"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="#E5E7EB" stroke-width="4"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${circ/4}" stroke-linecap="round"/><text x="26" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${val}</text></svg><div class="ring-lbl">${lbl}</div></div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PERSONA SWITCHER  (fix: dropdown, view-as banner, read-only mode)
+// ══════════════════════════════════════════════════════════════════════════════
+function buildPersonaDropdown(){
+  const sel=document.getElementById('persona-select');
+  // Top-level: all named demo users can be the "logged in" user
+  const demoUsers=COMPANY.filter(c=>[1,2,3].includes(c.id));
+  let opts=`<optgroup label="Log in as">`;
+  demoUsers.forEach(u=>{opts+=`<option value="login-${u.id}">${u.av} ${u.name}${u.isManager?' (Manager)':''}</option>`;});
+  opts+=`</optgroup>`;
+  // If current user is a manager, add "view as DR" group
+  const drs=myDRs();
+  if(drs.length){
+    opts+=`<optgroup label="View as direct report (read-only)">`;
+    drs.forEach(dr=>{opts+=`<option value="viewas-${dr.id}">${dr.av} ${dr.name}</option>`;});
+    opts+=`</optgroup>`;
+  }
+  sel.innerHTML=opts;
+  sel.value=`login-${loggedInUserId}`;
+  updatePersonaUI();
+}
+function onPersonaChange(val){
+  if(val.startsWith('login-')){
+    loggedInUserId=parseInt(val.replace('login-',''));
+    viewingAsId=loggedInUserId;
+    // Reset forms when switching user
+    fbForm={toId:null,rating:0,hoverRating:0,comps:[],goalId:'',text:'',submitted:false,searchQ:''};
+    reqForm={toIds:[],goalId:'',message:'',submitted:false};
+    cascadeState={selectedGoalIds:new Set(),selectedDRIds:new Set(),previewing:false,confirmed:false};
+    chatMessages=[{role:'ai',content:`Hi ${me().name.split(' ')[0]} 👋 I'm your HR copilot. ${me().isManager?'As a manager, you can cascade goals to your team, review team feedback, and manage your own goals. ':''}What would you like to do?`}];
+    buildPersonaDropdown(); // rebuild so DRs update for the new user
+  } else if(val.startsWith('viewas-')){
+    viewingAsId=parseInt(val.replace('viewas-',''));
+  }
+  updatePersonaUI();
+  switchModule('goals');
+}
+function exitViewAs(){
+  document.getElementById('persona-select').value=`login-${loggedInUserId}`;
+  viewingAsId=loggedInUserId;
+  updatePersonaUI();
+  switchModule('goals');
+}
+function updatePersonaUI(){
+  const u=me(); const va=viewingAs(); const ro=isReadOnly();
+  // Top bar pill
+  document.getElementById('active-av').textContent=va.av;
+  document.getElementById('active-av').style.background=va.avc;
+  document.getElementById('active-av').style.color=va.avt;
+  document.getElementById('active-label').textContent=va.name;
+  // Viewing-as badge
+  const badge=document.getElementById('viewing-as-badge');
+  const banner=document.getElementById('persona-banner');
+  if(ro){
+    badge.style.display='flex';
+    document.getElementById('viewing-as-name').textContent=va.name;
+    banner.style.display='flex';
+    document.getElementById('banner-text').innerHTML=`${ico('eye',13,'#92400E')} You are viewing as <strong style="margin-left:3px">${va.name}</strong> (${va.role}) — <em style="margin-left:3px">read-only</em>`;
+  } else {
+    badge.style.display='none';
+    banner.style.display='none';
+  }
+  // Hide team-feedback tab when not manager or when viewing as DR
+  const tabs=document.querySelectorAll('.top-tab');
+  const teamTab=tabs[4];
+  if(teamTab) teamTab.style.display=(u.isManager&&!ro)?'':'none';
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CHAT
+// ══════════════════════════════════════════════════════════════════════════════
+const CHAT_REPLIES={
+  suggest:"I've drafted 4 goals aligned to your role, manager, and enterprise priorities. Goal 1 and 3 are strong anchors — high strategic impact and well-measurable.",
+  score:"Evaluated the draft across strategic impact, measurability, and alignment. Goals 1 and 3 score highest. Expand any card to see the full scorecard.",
+  rationale:"Rationale prepared for each goal. Expand the goal cards to see why each was recommended based on your role and priorities.",
+  smart:"All goals rewritten in SMART format with milestones, timelines, and review checkpoints. Ready for submission.",
+  strategic:"Goals sharpened with business-outcome language. Framing now leads with revenue, retention, and stakeholder value.",
+  add:"Added {N} new AI-generated goal{P} from the extended library — chosen to complement your existing draft without overlap.",
+  give:"Switching you to Give Feedback. Search for anyone in the company, rate them, pick competencies, link to a goal, and submit.",
+  request:"Switching you to Request Feedback. Pick colleagues, link to a goal, write a message, and send.",
+  myfb:"Here's a summary of all feedback you've received. Your average rating is {AVG} — strong on Execution and Strategic Thinking.",
+  teamfb:"Switching to the Team View. You'll see aggregated feedback for each of your direct reports with ratings, competencies, and all comments.",
+  cascade:"To cascade goals, scroll down in the Goals panel where you'll see the Cascade to Team section. Select goals, choose DRs, preview, and confirm.",
+  default:"I can help with goals, feedback, or team summaries. Try: 'suggest goals', 'add 3 more goals', 'give feedback to Nisha', or 'show my feedback'.",
+};
+const DEMO_SCORES=[
+  {gi:1,si:9,me:8,al:9,ov:9},{gi:2,si:7,me:9,al:8,ov:8},
+  {gi:3,si:9,me:9,al:9,ov:9},{gi:4,si:8,me:7,al:8,ov:8},
+];
+const DEMO_RAT=[
+  {gi:1,why:["Directly supports enterprise revenue growth priority","Aligns to manager's experimentation culture goal","L5 scope — cross-squad framework ownership"]},
+  {gi:2,why:["Addresses known bottleneck in analytics scalability","Supports manager's self-service adoption priority","Clear 30% reduction target makes it measurable"]},
+  {gi:3,why:["High-visibility deliverable for L5 role","Meets both enterprise and manager priorities on QBRs","Quantitative + qualitative KPI is best practice"]},
+  {gi:4,why:["Adds culture dimension beyond library goals","Supports evidence-led decision-making priority","Differentiates contribution at senior level"]},
+];
+
+function detectChatIntent(txt){
+  const t=txt.toLowerCase();
+  // Extract number — fix #2
+  const numMatch=t.match(/\b(\d+)\b/);
+  const n=numMatch?parseInt(numMatch[1]):2;
+  if(/suggest|draft goal|propose|recommend.*goal/.test(t)) return {type:'suggest'};
+  if(/add.*more|more.*goal|additional.*goal|add.*goal/.test(t)) return {type:'add',n};
+  if(/score|quality|evaluat/.test(t)) return {type:'score'};
+  if(/why|rationale|reason/.test(t)) return {type:'rationale'};
+  if(/\bsmart\b/.test(t)) return {type:'smart'};
+  if(/strateg/.test(t)&&!/make goal \d/.test(t)) return {type:'strategic'};
+  if(/give.*feed|write.*feed|provide.*feed/.test(t)) return {type:'give'};
+  if(/request.*feed|ask.*feed/.test(t)) return {type:'request'};
+  if(/my feed|received.*feed|feed.*receiv/.test(t)) return {type:'myfb'};
+  if(/team.*feed|manager.*view|dr.*feed|collat/.test(t)) return {type:'teamfb'};
+  if(/cascade/.test(t)) return {type:'cascade'};
+  const goalN=t.match(/make goal (\d+)\s*(smart|strategic|shorter|transactional)?/);
+  if(goalN) return {type:'rewrite1',idx:parseInt(goalN[1])-1,style:goalN[2]||'smart'};
+  return {type:'default'};
+}
+
+function applyIntent(intent){
+  const goals=userGoalDrafts[loggedInUserId];
+  if(intent.type==='suggest'){/* already seeded */}
+  if(intent.type==='add'){
+    // Fix #1 #2 #3 #4: use pool, extract N, prevent duplicates
+    const available=poolNotInDraft(loggedInUserId);
+    const toAdd=available.slice(0,Math.max(1,intent.n||2));
+    toAdd.forEach(g=>userGoalDrafts[loggedInUserId].push({...g,selected:false,expanded:false}));
+    return `add:${toAdd.length}`;
+  }
+  if(intent.type==='score')    goalScores=[...DEMO_SCORES];
+  if(intent.type==='rationale')goalRationale=[...DEMO_RAT];
+  if(intent.type==='smart')    goals.forEach(g=>{if(!g.desc.includes('milestones')){g.desc+=', with clear milestones, ownership, and review checkpoints';g.source='AI generated';}});
+  if(intent.type==='strategic')goals.forEach(g=>{if(!g.desc.includes('business outcomes')){g.desc+=', with stronger linkage to business outcomes.';g.source='AI generated';}});
+  if(intent.type==='rewrite1'){
+    const g=goals[intent.idx];
+    if(g){
+      if(intent.style==='strategic') g.desc=g.desc.replace(/\.$/,'')+', with stronger linkage to business outcomes.';
+      if(intent.style==='smart')     g.desc=g.desc.replace(/\.$/,'')+', with clear milestones, ownership, and review checkpoints.';
+      if(intent.style==='shorter')   g.desc=g.desc.slice(0,90)+'…';
+      g.source='AI generated';
+    }
+  }
+  if(intent.type==='give')    setTimeout(()=>switchModule('give'),600);
+  if(intent.type==='request') setTimeout(()=>switchModule('request'),600);
+  if(intent.type==='myfb')    setTimeout(()=>switchModule('my-feedback'),600);
+  if(intent.type==='teamfb')  setTimeout(()=>switchModule('team-feedback'),600);
+  return null;
+}
+
+async function sendChat(txt){
+  txt=txt||document.getElementById('chat-inp')?.value.trim();
+  if(!txt||chatLoading)return;
+  const inp=document.getElementById('chat-inp');
+  if(inp){inp.value='';autoRes(inp);}
+  updateSendBtn();
+  chatMessages.push({role:'user',content:txt});
+  chatLoading=true;
+  renderChat();
+  await sleep(450+Math.random()*250);
+  const intent=detectChatIntent(txt);
+  const addResult=applyIntent(intent); // apply state before streaming — fix #8 resolved by streaming after
+  let replyTemplate=CHAT_REPLIES[intent.type]||CHAT_REPLIES.default;
+  // Personalise add reply with actual count
+  if(intent.type==='add'&&addResult){
+    const n=parseInt(addResult.split(':')[1]);
+    replyTemplate=CHAT_REPLIES.add.replace('{N}',n).replace('{P}',n===1?'':'s');
+  }
+  if(intent.type==='myfb'){
+    const avg=avgRating(feedbackFor(viewingAsId));
+    replyTemplate=CHAT_REPLIES.myfb.replace('{AVG}',avg);
+  }
+  chatMessages.push({role:'ai',content:'',streaming:true});
+  renderChat();
+  const words=replyTemplate.split(' ');
+  let built='';
+  for(const w of words){
+    built+=(built?' ':'')+w;
+    chatMessages[chatMessages.length-1].content=built;
+    renderChat();
+    await sleep(22+Math.random()*16);
+  }
+  chatMessages[chatMessages.length-1].streaming=false;
+  chatLoading=false;
+  render(); // full render after stream complete — fix #8
+}
+
+function renderChat(){
+  const el=document.getElementById('chat-msgs');
+  if(!el)return;
+  el.innerHTML=chatMessages.map(m=>{
+    const u=m.role==='user';
+    return `<div class="bw ${u?'u':''}">
+      <div class="bav ${u?'u':'ai'}">${u?ico('send',10,'#fff'):ico('sparkle',10,'#1D4ED8')}</div>
+      <div class="bbl ${u?'u':'ai'}">${esc(m.content)}${m.streaming?'<span class="cur">▍</span>':''}</div>
+    </div>`;
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function renderChips(){
+  const el=document.getElementById('chips-row');
+  if(!el)return;
+  const sets={
+    'goals':      ['Suggest goals','Add 3 more goals','Make goals SMART','Score draft','Why recommended?'],
+    'give':       ['Give feedback to Nisha','Give feedback to Arjun','Give feedback to Dev'],
+    'request':    ['Request feedback on my goals','Ask peers for feedback'],
+    'my-feedback':['Summarise my feedback','My top competencies'],
+    'team-feedback':['Team feedback summary','Who needs more feedback?'],
+  };
+  const chips=sets[currentModule]||[];
+  const cls=currentModule==='goals'?'chip-a':'chip-b';
+  el.innerHTML=chips.map(c=>`<button class="chip ${cls}" onclick="sendChat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+}
+function autoRes(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,88)+'px';}
+function updateSendBtn(){const v=document.getElementById('chat-inp')?.value.trim();const b=document.getElementById('send-btn');if(b)b.className=v&&!chatLoading?'on':'off';}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MODULE SWITCHING
+// ══════════════════════════════════════════════════════════════════════════════
+const MODULES=['goals','give','request','my-feedback','team-feedback'];
+function switchModule(m){
+  currentModule=m;
+  document.querySelectorAll('.top-tab').forEach((el,i)=>el.classList.toggle('active',MODULES[i]===m));
+  render();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// RENDER LEFT
+// ══════════════════════════════════════════════════════════════════════════════
+function renderLeft(){
+  const va=viewingAs();
+  const fForVA=feedbackFor(va.id);
+  const drs=myDRs();
+  let ctx='';
+  if(currentModule==='goals'){
+    ctx=`<div class="card-sm"><div style="display:flex;gap:9px;align-items:center;margin-bottom:9px">${avHtml(va,34)}<div><div style="font-size:13px;font-weight:700">${va.name}</div><div style="font-size:11px;color:#9CA3AF">${va.role} · ${va.dept}</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+        <div style="background:#F9FAFB;border-radius:7px;padding:6px 9px"><div style="font-size:10px;color:#9CA3AF">Manager</div><div style="font-size:12px;font-weight:600">${person(va.managerId)?.name||'—'}</div></div>
+        <div style="background:#F9FAFB;border-radius:7px;padding:6px 9px"><div style="font-size:10px;color:#9CA3AF">Level</div><div style="font-size:12px;font-weight:600">${va.level}</div></div>
+      </div></div>`;
+  } else if(currentModule==='my-feedback'){
+    const avg=avgRating(fForVA);
+    ctx=`<div class="stat-strip"><div class="stat-box"><div class="stat-val">${fForVA.length}</div><div class="stat-lbl">Total received</div></div><div class="stat-box"><div class="stat-val">${avg}</div><div class="stat-lbl">Avg rating</div></div><div class="stat-box"><div class="stat-val">${topComps(fForVA).length}</div><div class="stat-lbl">Competencies</div></div></div>`;
+  } else if(currentModule==='team-feedback'){
+    const allDrFb=feedbackDB.filter(f=>drs.map(d=>d.id).includes(f.toId));
+    ctx=`<div class="stat-strip"><div class="stat-box"><div class="stat-val">${drs.length}</div><div class="stat-lbl">Direct reports</div></div><div class="stat-box"><div class="stat-val">${allDrFb.length}</div><div class="stat-lbl">Entries collected</div></div><div class="stat-box"><div class="stat-val">${drs.filter(d=>feedbackFor(d.id).length>0).length}</div><div class="stat-lbl">With feedback</div></div></div>`;
+  }
+
+  document.getElementById('left-col').innerHTML=`
+    ${ctx?`<div class="fade-in">${ctx}</div>`:''}
+    <div class="demo-bar fade-in">${ico('sparkle',12,'#1D4ED8')} <strong>Demo mode</strong> — no API key needed. Use the dropdown top-right to switch personas. Try Rohan Mehta to access cascade and team view.</div>
+    <div id="chat-wrap" class="fade-in">
+      <div id="chat-msgs"></div>
+      <div id="chips-row"></div>
+      <div id="input-row">
+        <textarea id="chat-inp" rows="1" placeholder="Ask anything — goals, feedback, cascade, summaries…" oninput="autoRes(this);updateSendBtn()" onkeydown="handleKey(event)"></textarea>
+        <button id="send-btn" class="off" onclick="sendChat()">${ico('send',12,'#fff')}</button>
+      </div>
+    </div>`;
+  renderChat();
+  renderChips(); // fix #7: chips render after DOM is built
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// RENDER RIGHT
+// ══════════════════════════════════════════════════════════════════════════════
+function renderRight(){
+  const el=document.getElementById('right-col');
+  if(currentModule==='goals')            el.innerHTML=renderGoalsPanel();
+  else if(currentModule==='give')        el.innerHTML=renderGivePanel();
+  else if(currentModule==='request')     el.innerHTML=renderRequestPanel();
+  else if(currentModule==='my-feedback') el.innerHTML=renderMyFbPanel();
+  else if(currentModule==='team-feedback')el.innerHTML=renderTeamFbPanel();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// GOALS PANEL
+// ══════════════════════════════════════════════════════════════════════════════
+function renderGoalsPanel(){
+  const ro=isReadOnly();
+  const goals=currentGoals();
+  const u=me();
+  const va=viewingAs();
+  const selCount=goals.filter(g=>g.selected).length;
+
+  let h=`<div class="card fade-in">`;
+  if(ro) h+=`<div class="ro-hint">${ico('lock',11,'#92400E')} Read-only — viewing ${va.name}'s goals</div>`;
+  h+=`<div class="card-title">${ico('star',13,'#0F2744')} ${ro?va.name+"'s goal":''} draft <span class="ct-right">${selCount>0?selCount+' selected':'none selected'}</span></div>`;
+
+  if(!goals.length){
+    h+=`<div class="empty"><div style="font-size:24px">🎯</div><div class="empty-txt">${ro?va.name+' has no goals yet. Goals cascaded from their manager will appear here.':'Ask the copilot to suggest goals, or tap a chip below.'}</div></div>`;
+  } else {
+    goals.forEach((g,i)=>{
+      const sc=goalScores?.find(s=>s.gi===i+1);
+      const rat=goalRationale?.find(r=>r.gi===i+1);
+      const srcCol=g.source?.includes('cascade')?'purple':g.source?.includes('AI')?'teal':'blue';
+      h+=`<div class="goal-item${g.selected?' sel':''}${g.source?.includes('cascade')?' cascaded':''}" onclick="${ro?'':'toggleGoal('+i+')'}">
+        <div style="display:flex;align-items:flex-start;gap:8px">
+          ${ro?'':` <div class="gi-chk${g.selected?' on':''}">${g.selected?ico('check',9,'#fff'):''}</div>`}
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="gi-title">${ro?'':i+1+'. '}${esc(g.title)}</span>
+              ${badge(g.source||'library',srcCol)}
+            </div>
+            <div class="gi-desc">${esc(g.desc)}</div>
+          </div>
+        </div>
+        <div style="margin-top:6px;${ro?'':'padding-left:25px'}">${badge('KPI: '+g.kpi,'teal')}</div>
+        <div class="gi-actions">
+          <button class="tog-btn" onclick="event.stopPropagation();toggleGoalDet(${i},this)">Show details ▾</button>
+          ${ro?'': `<div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+            <button class="ic-btn ic-edit" onclick="openGoalEdit(${i})">${ico('edit',11,'#1D4ED8')}</button>
+            <button class="ic-btn ic-del" onclick="delGoal(${i})">${ico('trash',11,'#991B1B')}</button>
+          </div>`}
+        </div>
+        <div class="gi-detail" id="gd-${i}">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px">
+            ${badge('↑ Enterprise: '+esc(g.ent||g.alignment?.enterprise||''),'amber')}
+            ${badge('↑ Manager: '+esc(g.mgr||g.alignment?.manager||''),'gray')}
+          </div>
+          ${sc?`<div class="rings-row">${ring(sc.si,'Strategic','#0F6E56','#085041')}${ring(sc.me,'Measurable','#185FA5','#0C447C')}${ring(sc.al,'Aligned','#6D28D9','#4C1D95')}${ring(sc.ov,'Overall','#B45309','#78350F')}</div>`:'' }
+          ${rat?`<div style="background:#F9FAFB;border-radius:7px;padding:8px 10px"><div style="font-size:11px;font-weight:600;color:#374151;margin-bottom:4px">Why recommended</div>${rat.why.map(w=>`<div style="font-size:11px;color:#6B7280;margin-bottom:3px;display:flex;gap:4px"><span style="color:#166534;flex-shrink:0">✓</span>${esc(w)}</div>`).join('')}</div>`:''}
+        </div>
+      </div>`;
+    });
+    if(!ro){
+      const n=selCount||goals.length;
+      h+=`<button class="btn-primary" onclick="openSubmitModal()">${ico('submit',12,'#fff')} Submit ${n} goal${n!==1?'s':''} to legacy system</button>`;
+    }
+  }
+  h+=`</div>`;
+
+  // ── Cascade panel (only for managers viewing their own goals) ──
+  if(u.isManager && !ro){
+    h+=renderCascadePanel();
+  }
+  return h;
+}
+
+function toggleGoal(i){const g=currentGoals();g[i].selected=!g[i].selected;renderRight();}
+function toggleGoalDet(i,btn){const el=document.getElementById('gd-'+i);const open=!el.style.display||el.style.display==='none';el.style.display=open?'block':'none';btn.textContent=open?'Hide details ▴':'Show details ▾';}
+function delGoal(i){const g=currentGoals();g.splice(i,1);goalScores=null;goalRationale=null;renderRight();}
+
+function openGoalEdit(i){
+  const g=currentGoals()[i];
+  openMdl(`<div class="modal-hdr"><span class="modal-title">Edit goal</span><button class="modal-close" onclick="closeMdlDirect()">✕</button></div>
+    <label class="field-label">Goal title</label><input class="field-input" id="me-title" value="${esc(g.title)}"/>
+    <label class="field-label">Description</label><textarea class="field-input" id="me-desc" style="min-height:66px;resize:vertical">${esc(g.desc)}</textarea>
+    <label class="field-label">KPI</label><input class="field-input" id="me-kpi" value="${esc(g.kpi)}"/>
+    <button class="btn-primary" onclick="saveGoalEdit(${i})">Save changes</button>`);
+}
+function saveGoalEdit(i){
+  const g=currentGoals();
+  g[i].title=document.getElementById('me-title').value.trim();
+  g[i].desc=document.getElementById('me-desc').value.trim();
+  g[i].kpi=document.getElementById('me-kpi').value.trim();
+  closeMdlDirect();renderRight();
+}
+function openSubmitModal(){
+  const goals=currentGoals();
+  const sel=goals.filter(g=>g.selected);
+  const toSub=sel.length?sel:goals;
+  openMdl(`<div class="modal-hdr"><span class="modal-title">Submit to legacy system</span><button class="modal-close" onclick="closeMdlDirect()">✕</button></div>
+    <div class="success-box"><div class="success-icon">✓</div><div class="success-title">${toSub.length} goal${toSub.length!==1?'s':''} submitted</div><div class="success-sub">Pushed to your organisation's HR system.</div></div>
+    ${toSub.map(g=>`<div style="border:1px solid #E5E2D9;border-radius:8px;padding:8px 11px;margin-bottom:6px"><div style="font-size:12.5px;font-weight:600">${esc(g.title)}</div><div style="font-size:11px;color:#9CA3AF;margin-top:2px">${esc(g.kpi)}</div></div>`).join('')}
+    <button class="btn-sec" onclick="closeMdlDirect()">Close</button>`);
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CASCADE PANEL
+// ══════════════════════════════════════════════════════════════════════════════
+function renderCascadePanel(){
+  const drs=myDRs();
+  const myGoals=currentGoals();
+  const cs=cascadeState;
+
+  let h=`<div class="cascade-panel fade-in">
+    <div class="cascade-title">${ico('cascade',13,'#4C1D95')} Cascade goals to team</div>`;
+
+  // Step 1 — select goals
+  h+=`<div class="cascade-section-label">1. Select goals to cascade</div>`;
+  if(!myGoals.length){
+    h+=`<div style="font-size:12px;color:#9CA3AF;margin-bottom:10px">No goals drafted yet — add goals above first.</div>`;
+  } else {
+    // Select all goals toggle
+    const allGSel=myGoals.every(g=>cs.selectedGoalIds.has(g.id));
+    h+=`<div style="display:flex;justify-content:flex-end;margin-bottom:5px">
+      <button class="btn-sm btn-sm-s" onclick="toggleAllCascadeGoals()">${allGSel?'Deselect all':'Select all'} goals</button>
+    </div>`;
+    myGoals.forEach((g,i)=>{
+      const sel=cs.selectedGoalIds.has(g.id);
+      h+=`<div onclick="toggleCascadeGoal('${g.id}')" style="display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;border:1px solid ${sel?'#7C3AED':'#E5E2D9'};background:${sel?'#F5F3FF':'#fff'};cursor:pointer;margin-bottom:5px;transition:all .12s">
+        <div class="mini-chk${sel?' on':''}">${sel?ico('check',8,'#fff'):''}</div>
+        <div style="font-size:12px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.title)}</div>
+        ${badge(g.source||'library','gray')}
+      </div>`;
+    });
+  }
+
+  // Step 2 — select DRs
+  h+=`<div class="cascade-section-label" style="margin-top:12px">2. Select direct reports</div>`;
+  // Select all DRs toggle
+  const allDRSel=drs.length>0&&drs.every(d=>cs.selectedDRIds.has(d.id));
+  h+=`<div style="display:flex;justify-content:flex-end;margin-bottom:5px">
+    <button class="btn-sm btn-sm-s" onclick="toggleAllCascadeDRs()">${allDRSel?'Deselect all':'Select all'} reports</button>
+  </div>`;
+  drs.forEach(dr=>{
+    const sel=cs.selectedDRIds.has(dr.id);
+    const drGoalCount=(userGoalDrafts[dr.id]||[]).filter(g=>g.source?.includes('cascade')).length;
+    h+=`<div class="dr-toggle-row${sel?' sel':''}" onclick="toggleCascadeDR(${dr.id})">
+      <div class="mini-chk${sel?' on':''}">${sel?ico('check',8,'#fff'):''}</div>
+      ${avHtml(dr,26)}
+      <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600">${dr.name}</div><div style="font-size:10.5px;color:#9CA3AF">${dr.role}</div></div>
+      ${drGoalCount>0?badge(drGoalCount+' cascaded','purple'):''}
+    </div>`;
+  });
+
+  // Preview
+  if(cs.selectedGoalIds.size>0&&cs.selectedDRIds.size>0){
+    h+=`<button class="btn-sm btn-sm-purple" style="width:100%;margin-top:8px;justify-content:center" onclick="toggleCascadePreview()">${ico('eye',11,'#fff')} ${cs.previewing?'Hide preview':'Preview cascade'}</button>`;
+    if(cs.previewing){
+      h+=`<div class="cascade-preview">`;
+      cs.selectedDRIds.forEach(drId=>{
+        const dr=person(drId);
+        h+=`<div class="cp-header">${avHtml(dr,18)} ${dr.name} <span style="font-weight:400;color:#6D28D9;margin-left:4px">— ${dr.role}</span></div>`;
+        [...cs.selectedGoalIds].forEach(gId=>{
+          const g=myGoals.find(x=>x.id===gId);
+          if(!g)return;
+          const adapted=adaptGoalForDR(g,dr);
+          h+=`<div class="cp-goal-row">
+            <div class="cp-goal-title">${esc(adapted.title)}</div>
+            <div class="cp-goal-desc">${esc(adapted.desc)}</div>
+            <div class="cp-goal-kpi">${ico('check',10,'#166534')} KPI: ${esc(adapted.kpi)}</div>
+          </div>`;
+        });
+      });
+      h+=`</div>`;
+      h+=`<button class="btn-purple" onclick="confirmCascade()">${ico('cascade',12,'#fff')} Confirm & push to ${cs.selectedDRIds.size} report${cs.selectedDRIds.size!==1?'s':''}</button>`;
+    }
+  } else {
+    h+=`<div style="font-size:11.5px;color:#9CA3AF;margin-top:10px;text-align:center">Select goals and direct reports above to preview the cascade.</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+// Adapt a manager goal for a specific DR's level
+function adaptGoalForDR(g,dr){
+  const levelMap={L2:'Support',L3:'Execute and contribute to',L4:'Lead delivery of',L5:'Own and drive',L6:'Define and lead',L7:'Oversee'};
+  const verb=levelMap[dr.level]||'Contribute to';
+  return {
+    title: g.title,
+    desc: `${verb} ${g.desc.charAt(0).toLowerCase()+g.desc.slice(1)} — adapted to ${dr.role} scope and responsibilities.`,
+    kpi: g.kpi+` (${dr.name}'s contribution)`,
+  };
+}
+
+function toggleCascadeGoal(id){
+  if(cascadeState.selectedGoalIds.has(id)) cascadeState.selectedGoalIds.delete(id);
+  else cascadeState.selectedGoalIds.add(id);
+  cascadeState.previewing=false;
+  renderRight();
+}
+function toggleCascadeDR(id){
+  if(cascadeState.selectedDRIds.has(id)) cascadeState.selectedDRIds.delete(id);
+  else cascadeState.selectedDRIds.add(id);
+  cascadeState.previewing=false;
+  renderRight();
+}
+function toggleAllCascadeGoals(){
+  const goals=currentGoals();
+  const allSel=goals.every(g=>cascadeState.selectedGoalIds.has(g.id));
+  if(allSel) cascadeState.selectedGoalIds.clear();
+  else goals.forEach(g=>cascadeState.selectedGoalIds.add(g.id));
+  cascadeState.previewing=false;
+  renderRight();
+}
+function toggleAllCascadeDRs(){
+  const drs=myDRs();
+  const allSel=drs.every(d=>cascadeState.selectedDRIds.has(d.id));
+  if(allSel) cascadeState.selectedDRIds.clear();
+  else drs.forEach(d=>cascadeState.selectedDRIds.add(d.id));
+  cascadeState.previewing=false;
+  renderRight();
+}
+function toggleCascadePreview(){cascadeState.previewing=!cascadeState.previewing;renderRight();}
+
+function confirmCascade(){
+  const myGoals=currentGoals();
+  const drIds=[...cascadeState.selectedDRIds];
+  const goalIds=[...cascadeState.selectedGoalIds];
+  drIds.forEach(drId=>{
+    const dr=person(drId);
+    if(!userGoalDrafts[drId]) userGoalDrafts[drId]=[];
+    goalIds.forEach(gId=>{
+      const g=myGoals.find(x=>x.id===gId);
+      if(!g)return;
+      // Avoid duplicate cascade — fix #4
+      const alreadyCascaded=userGoalDrafts[drId].some(eg=>eg.id==='cascade-'+gId+'-'+drId);
+      if(!alreadyCascaded){
+        const adapted=adaptGoalForDR(g,dr);
+        userGoalDrafts[drId].push({
+          id:`cascade-${gId}-${drId}`,
+          title:adapted.title, desc:adapted.desc, kpi:adapted.kpi,
+          ent:g.ent||'', mgr:g.mgr||'',
+          source:`cascaded from ${me().name}`,
+          selected:false, expanded:false,
+        });
+      }
+    });
+  });
+  // Show confirmation
+  openMdl(`<div class="modal-hdr"><span class="modal-title">Cascade confirmed</span><button class="modal-close" onclick="closeMdlDirect()">✕</button></div>
+    <div class="success-box"><div class="success-icon">🎯</div>
+      <div class="success-title">${goalIds.length} goal${goalIds.length!==1?'s':''} cascaded to ${drIds.length} report${drIds.length!==1?'s':''}</div>
+      <div class="success-sub">Each report's Goals tab now shows the cascaded goals. Switch persona to verify.</div>
+    </div>
+    <div style="font-size:12px;color:#374151;font-weight:600;margin-bottom:8px">Cascaded to:</div>
+    ${drIds.map(id=>{const dr=person(id);return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #E5E2D9;border-radius:8px;margin-bottom:5px">${avHtml(dr,26)}<div><div style="font-size:12.5px;font-weight:600">${dr.name}</div><div style="font-size:11px;color:#9CA3AF">${dr.role} · ${goalIds.length} goal${goalIds.length!==1?'s':''} added</div></div>${badge('✓ Done','teal')}</div>`;}).join('')}
+    <div style="font-size:11.5px;color:#6B7280;margin-top:10px">${ico('eye',11,'#6B7280')} Use the persona dropdown to switch to any of these reports and verify their Goals tab.</div>
+    <button class="btn-sec" onclick="closeMdlDirect()">Close</button>`);
+  cascadeState={selectedGoalIds:new Set(),selectedDRIds:new Set(),previewing:false,confirmed:true};
+  renderRight();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// GIVE FEEDBACK PANEL  (fix #5 search, fix #6 star state)
+// ══════════════════════════════════════════════════════════════════════════════
+function renderGivePanel(){
+  const ro=isReadOnly();
+  if(ro) return `<div class="card fade-in"><div class="ro-hint">${ico('lock',11,'#92400E')} Read-only mode — switch back to yourself to give feedback.</div></div>`;
+  const f=fbForm;
+  const to=f.toId?person(f.toId):null;
+  const goals=userGoalDrafts[loggedInUserId]||[];
+
+  if(f.submitted){
+    return `<div class="card fade-in">
+      <div class="success-box"><div class="success-icon">🎉</div><div class="success-title">Feedback submitted for ${to?.name}!</div><div class="success-sub">Saved to their profile and visible in My Feedback and Team View.</div></div>
+      <div class="fb-card">
+        <div class="fb-header">${avHtml(to,30)}<div><div class="fb-person">${to?.name}</div><div class="fb-meta">${to?.role}</div></div><div style="margin-left:auto">${starsHtml(f.rating)}</div></div>
+        <div class="comp-tags">${f.comps.map(c=>compBadge(c)).join('')}</div>
+        <div class="fb-text">${esc(f.text)}</div>
+        ${f.goalId?`<div class="goal-link">${ico('link',10,'#6D28D9')} ${esc(goals.find(g=>g.id===f.goalId)?.title||f.goalId)}</div>`:''}
+      </div>
+      <button class="btn-primary" onclick="resetGiveFb()">${ico('plus',12,'#fff')} Give another feedback</button>
+    </div>`;
+  }
+
+  // Build search results from stored query (fix #5)
+  const others=COMPANY.filter(c=>c.id!==loggedInUserId);
+  const searchMatches=f.searchQ?others.filter(c=>c.name.toLowerCase().includes(f.searchQ.toLowerCase())||c.role.toLowerCase().includes(f.searchQ.toLowerCase())).slice(0,5):[];
+
+  // Build stars from state (fix #6)
+  const displayRating=f.hoverRating||f.rating;
+  const starsHtmlPicker=[1,2,3,4,5].map(i=>`<span class="sp-star${i<=displayRating?' lit':''}" data-star="${i}" style="font-size:26px;cursor:pointer;user-select:none;transition:color .1s;color:${i<=displayRating?'#F59E0B':'#E5E7EB'}">★</span>`).join('');
+
+  return `<div class="card fade-in">
+    <div class="card-title">${ico('msg',13,'#0F2744')} Give feedback</div>
+
+    <label class="form-label">Who are you giving feedback to?</label>
+    <input class="form-input" id="fb-search-inp" value="${esc(f.searchQ)}" placeholder="Search by name or role…"
+      oninput="fbForm.searchQ=this.value;rerenderSearch()" autocomplete="off"/>
+    ${searchMatches.length?`<div id="fb-search-res" style="border:1px solid #E5E2D9;border-radius:8px;margin-top:3px;overflow:hidden;background:#fff">
+      ${searchMatches.map(c=>`<div onclick="selectFbPerson(${c.id})" style="display:flex;align-items:center;gap:8px;padding:7px 11px;cursor:pointer;border-bottom:1px solid #F3F4F6" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background=''">
+        ${avHtml(c,24)}<div><div style="font-size:12px;font-weight:600">${c.name}</div><div style="font-size:10.5px;color:#9CA3AF">${c.role}</div></div>
+      </div>`).join('')}
+    </div>`:''}
+
+    ${to?`<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;margin-top:5px">
+      ${avHtml(to,26)}<div style="flex:1"><div style="font-size:12px;font-weight:600">${to.name}</div><div style="font-size:10.5px;color:#9CA3AF">${to.role} · ${to.dept}</div></div>
+      <button onclick="fbForm.toId=null;fbForm.searchQ='';renderRight()" style="background:none;border:none;cursor:pointer;color:#9CA3AF">${ico('x',12,'#9CA3AF')}</button>
+    </div>`:''}
+
+    <label class="form-label">Rating</label>
+    <div id="star-picker" style="display:flex;gap:6px;margin-top:4px;cursor:pointer" onmouseleave="fbForm.hoverRating=0;rerenderStars()" onclick="var s=event.target.dataset.star;if(s){setFbRating(parseInt(s))}" onmousemove="var s=event.target.dataset.star;if(s&&parseInt(s)!==fbForm.hoverRating){fbForm.hoverRating=parseInt(s);rerenderStars()}">${starsHtmlPicker}</div>
+
+    <label class="form-label">Competencies demonstrated</label>
+    <div class="comp-picker">${COMPETENCIES.map(c=>`<span class="cp-tag${f.comps.includes(c)?' on':''}" onclick="toggleComp('${c}')">${c}</span>`).join('')}</div>
+
+    <label class="form-label">Link to a goal (optional)</label>
+    <select class="form-select" onchange="fbForm.goalId=this.value">
+      <option value="">— Not linked to a specific goal —</option>
+      ${goals.map(g=>`<option value="${g.id}"${f.goalId===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}
+    </select>
+
+    <label class="form-label">Your feedback</label>
+    <textarea class="form-textarea" id="fb-text-inp" placeholder="Share specific examples of what went well, what could improve, and the impact you observed…" oninput="fbForm.text=this.value">${esc(f.text)}</textarea>
+
+    <button class="btn-primary" onclick="submitGiveFb()" ${!to?'disabled':''}>
+      ${ico('submit',12,'#fff')} Submit feedback${to?' for '+to.name.split(' ')[0]:''}
+    </button>
+  </div>`;
+}
+
+// Targeted re-renders (fix #5 #6 — avoid full renderRight)
+function rerenderSearch(){
+  // Only re-render the search part
+  const q=fbForm.searchQ;
+  const others=COMPANY.filter(c=>c.id!==loggedInUserId);
+  const matches=q?others.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.role.toLowerCase().includes(q.toLowerCase())).slice(0,5):[];
+  let el=document.getElementById('fb-search-res');
+  if(!matches.length){if(el)el.remove();return;}
+  if(!el){el=document.createElement('div');el.id='fb-search-res';el.style.cssText='border:1px solid #E5E2D9;border-radius:8px;margin-top:3px;overflow:hidden;background:#fff';document.getElementById('fb-search-inp')?.after(el);}
+  el.innerHTML=matches.map(c=>`<div onclick="selectFbPerson(${c.id})" style="display:flex;align-items:center;gap:8px;padding:7px 11px;cursor:pointer;border-bottom:1px solid #F3F4F6" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background=''">
+    ${avHtml(c,24)}<div><div style="font-size:12px;font-weight:600">${c.name}</div><div style="font-size:10.5px;color:#9CA3AF">${c.role}</div></div>
+  </div>`).join('');
+}
+function rerenderStars(){
+  const el=document.getElementById('star-picker');
+  if(!el)return;
+  const d=fbForm.hoverRating||fbForm.rating;
+  el.querySelectorAll('span').forEach(s=>{
+    const n=parseInt(s.dataset.star);
+    s.style.color=n<=d?'#F59E0B':'#E5E7EB';
+  });
+}
+
+function selectFbPerson(id){fbForm.toId=id;fbForm.searchQ='';renderRight();}
+function setFbRating(n){fbForm.rating=n;fbForm.hoverRating=0;rerenderStars();}
+function toggleComp(c){const idx=fbForm.comps.indexOf(c);idx>=0?fbForm.comps.splice(idx,1):fbForm.comps.push(c);
+  // Only re-render comp tags, not the whole panel
+  document.querySelectorAll('.cp-tag').forEach(el=>el.classList.toggle('on',fbForm.comps.includes(el.textContent)));
+}
+function resetGiveFb(){fbForm={toId:null,rating:0,hoverRating:0,comps:[],goalId:'',text:'',submitted:false,searchQ:''};renderRight();}
+function submitGiveFb(){
+  if(!fbForm.toId){alert('Please select a person.');return;}
+  if(!fbForm.rating||fbForm.rating<1){alert('Please add a rating.');return;}
+  const txt=(document.getElementById('fb-text-inp')?.value||'').trim()||fbForm.text||'';
+  if(!txt){alert('Please write your feedback.');return;}
+  feedbackDB.push({id:'f'+Date.now(),fromId:loggedInUserId,toId:fbForm.toId,date:new Date().toISOString().slice(0,10),rating:fbForm.rating,comps:[...fbForm.comps],goalId:fbForm.goalId||null,text:txt});
+  fbForm.text=txt;fbForm.submitted=true;renderRight();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// REQUEST FEEDBACK PANEL
+// ══════════════════════════════════════════════════════════════════════════════
+function renderRequestPanel(){
+  const ro=isReadOnly();
+  if(ro) return `<div class="card fade-in"><div class="ro-hint">${ico('lock',11,'#92400E')} Read-only mode — switch back to yourself to request feedback.</div></div>`;
+  const f=reqForm;
+  const others=COMPANY.filter(c=>c.id!==loggedInUserId);
+  const goals=userGoalDrafts[loggedInUserId]||[];
+  const myRequests=feedbackRequests.filter(r=>r.fromId===loggedInUserId);
+
+  if(f.submitted){
+    return `<div class="card fade-in">
+      <div class="success-box"><div class="success-icon">📨</div><div class="success-title">Requests sent to ${f.toIds.length} colleague${f.toIds.length!==1?'s':''}!</div><div class="success-sub">They'll be notified to provide feedback.</div></div>
+      <div style="margin-bottom:8px">${f.toIds.map(id=>{const p=person(id);return `<div class="req-card">${avHtml(p,26)}<div class="req-info"><div class="req-name">${p?.name}</div><div class="req-meta">${p?.role}</div></div><span style="font-size:11px;font-weight:600;color:#D97706">⏳ Pending</span></div>`;}).join('')}</div>
+      <button class="btn-primary" onclick="reqForm={toIds:[],goalId:'',message:'',submitted:false};renderRight()">${ico('plus',12,'#fff')} New request</button>
+    </div>`;
+  }
+
+  return `<div class="card fade-in">
+    <div class="card-title">${ico('bell',13,'#0F2744')} Request feedback</div>
+    <label class="form-label">Select colleagues to request from</label>
+    <div class="pp-grid">
+      ${others.map(c=>`<div class="pp-item${f.toIds.includes(c.id)?' sel':''}" onclick="toggleReqPerson(${c.id})">
+        <div class="pp-chk${f.toIds.includes(c.id)?' on':''}">${f.toIds.includes(c.id)?ico('check',8,'#fff'):''}</div>
+        ${avHtml(c,22)}<div style="min-width:0"><div style="font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name.split(' ')[0]}</div><div style="font-size:10px;color:#9CA3AF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.role.split(' ').slice(0,2).join(' ')}</div></div>
+      </div>`).join('')}
+    </div>
+    ${f.toIds.length?`<div style="font-size:11px;color:#6B7280;margin-top:4px">${f.toIds.length} selected</div>`:''}
+
+    <label class="form-label">Link to a goal (optional)</label>
+    <select class="form-select" onchange="reqForm.goalId=this.value">
+      <option value="">— General request —</option>
+      ${goals.map(g=>`<option value="${g.id}"${f.goalId===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}
+    </select>
+
+    <label class="form-label">Personal message</label>
+    <textarea class="form-textarea" placeholder="Hi, I'd really value your perspective on…" oninput="reqForm.message=this.value">${esc(f.message)}</textarea>
+
+    <button class="btn-primary" onclick="submitReqFb()" ${!f.toIds.length?'disabled':''}>${ico('send',12,'#fff')} Send ${f.toIds.length||''} request${f.toIds.length!==1?'s':''}</button>
+
+    <div style="margin-top:16px">
+      <div class="card-title" style="margin-bottom:7px">${ico('clock',12,'#0F2744')} Sent requests <span class="ct-right">${myRequests.length} total</span></div>
+      ${myRequests.map(r=>{const to=person(r.toId);const g=goals.find(x=>x.id===r.goalId);
+        return `<div class="req-card">${avHtml(to,26)}<div class="req-info"><div class="req-name">${to?.name}</div><div class="req-meta">${g?'Re: '+g.title.slice(0,30)+'…':'General'} · ${r.date}</div></div>
+        <span style="font-size:11px;font-weight:600;color:${r.status==='completed'?'#166534':'#D97706'}">${r.status==='completed'?'✓ Done':'⏳ Pending'}</span></div>`;
+      }).join('')||`<div class="empty"><div class="empty-txt">No requests sent yet</div></div>`}
+    </div>
+  </div>`;
+}
+function toggleReqPerson(id){const i=reqForm.toIds.indexOf(id);i>=0?reqForm.toIds.splice(i,1):reqForm.toIds.push(id);renderRight();}
+function submitReqFb(){
+  if(!reqForm.toIds.length){alert('Select at least one person.');return;}
+  reqForm.toIds.forEach(id=>{feedbackRequests.push({id:'r'+Date.now()+id,fromId:loggedInUserId,toId:id,goalId:reqForm.goalId||null,message:reqForm.message,status:'pending',date:new Date().toISOString().slice(0,10)});});
+  reqForm.submitted=true;renderRight();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MY FEEDBACK PANEL
+// ══════════════════════════════════════════════════════════════════════════════
+function renderMyFbPanel(){
+  const va=viewingAs();
+  const ro=isReadOnly();
+  const entries=feedbackFor(va.id);
+  const topC=topComps(entries);
+  const avg=avgRating(entries);
+  const goals=userGoalDrafts[va.id]||[];
+
+  let h=`<div class="card fade-in">`;
+  if(ro) h+=`<div class="ro-hint">${ico('eye',11,'#92400E')} Viewing ${va.name}'s received feedback</div>`;
+  h+=`<div class="card-title">${ico('star',13,'#0F2744')} Feedback received <span class="ct-right">${entries.length} entries</span></div>`;
+
+  if(!entries.length){
+    h+=`<div class="empty"><div style="font-size:22px">📬</div><div class="empty-txt">No feedback received yet</div></div></div>`;
+    return h;
+  }
+
+  h+=`<div style="display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:80px;background:#F9FAFB;border:1px solid #E5E2D9;border-radius:9px;padding:9px 11px;text-align:center">
+      <div style="font-size:22px;font-weight:700;color:#0F2744">${avg}</div>
+      <div style="font-size:10px;color:#9CA3AF;margin-top:1px">Avg rating</div>
+    </div>
+    <div style="flex:2;background:#F9FAFB;border:1px solid #E5E2D9;border-radius:9px;padding:9px 11px">
+      <div style="font-size:10px;color:#9CA3AF;margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Top competencies</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">${topC.map(c=>compBadge(c)).join('')}</div>
+    </div>
+  </div>`;
+
+  // Goal filter tabs
+  const goalsWithFb=goals.filter(g=>entries.some(e=>e.goalId===g.id));
+  if(goalsWithFb.length){
+    h+=`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px">
+      <button class="btn-sm btn-sm-p" onclick="filterMyFb(null)">All</button>
+      ${goalsWithFb.map(g=>`<button class="btn-sm btn-sm-s" onclick="filterMyFb('${g.id}')">${esc(g.title.slice(0,22))}…</button>`).join('')}
+    </div>`;
+  }
+  h+=`<div id="my-fb-list">${entries.map(f=>fbEntryHtml(f,goals)).join('')}</div></div>`;
+  return h;
+}
+function filterMyFb(goalId){
+  const va=viewingAs();
+  const entries=feedbackFor(va.id).filter(f=>!goalId||f.goalId===goalId);
+  const el=document.getElementById('my-fb-list');
+  const goals=userGoalDrafts[va.id]||[];
+  if(el) el.innerHTML=entries.map(f=>fbEntryHtml(f,goals)).join('');
+}
+function fbEntryHtml(f,goals){
+  const from=person(f.fromId);
+  const g=goals?.find(x=>x.id===f.goalId);
+  return `<div class="fb-card">
+    <div class="fb-header">${avHtml(from,28)}<div><div class="fb-person">${from?.name||'Anonymous'}</div><div class="fb-meta">${from?.role||''} · ${f.date}</div></div><div style="margin-left:auto">${starsHtml(f.rating)}</div></div>
+    ${f.comps?.length?`<div class="comp-tags">${f.comps.map(c=>compBadge(c)).join('')}</div>`:''}
+    <div class="fb-text">${esc(f.text)}</div>
+    ${g?`<div class="goal-link">${ico('link',10,'#6D28D9')} ${esc(g.title)}</div>`:''}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TEAM FEEDBACK PANEL
+// ══════════════════════════════════════════════════════════════════════════════
+function renderTeamFbPanel(){
+  const drs=myDRs();
+  if(!drs.length){
+    return `<div class="card fade-in"><div class="card-title">${ico('users',13,'#0F2744')} Team feedback</div>
+      <div class="empty"><div style="font-size:22px">👥</div><div class="empty-txt">No direct reports — switch to Rohan Mehta to see team view.</div></div></div>`;
+  }
+  const goals=userGoalDrafts[loggedInUserId]||[];
+  let h=`<div class="card fade-in"><div class="card-title">${ico('users',13,'#0F2744')} Team feedback summary <span class="ct-right">${drs.length} reports</span></div>`;
+  drs.forEach(dr=>{
+    const entries=feedbackFor(dr.id);
+    const avg=avgRating(entries);
+    const avgN=parseFloat(avg)||0;
+    const topC=topComps(entries);
+    const col=avgN>=4.5?'#166534':avgN>=3.5?'#0F2744':avgN>=2.5?'#92400E':'#991B1B';
+    const bg =avgN>=4.5?'#F0FDF4':avgN>=3.5?'#EFF6FF':avgN>=2.5?'#FFFBEB':'#FEF2F2';
+    const drGoals=userGoalDrafts[dr.id]||[];
+    const cascadedCount=drGoals.filter(g=>g.source?.includes('cascade')).length;
+    h+=`<div class="dr-summary">
+      <div class="dr-name-row">
+        ${avHtml(dr,28)} ${dr.name}
+        <span style="font-size:10.5px;color:#9CA3AF;font-weight:400">${dr.role}</span>
+        ${cascadedCount?badge(cascadedCount+' goals cascaded','purple'):''}
+        <span style="margin-left:auto;background:${bg};color:${col};font-size:13px;font-weight:700;padding:2px 9px;border-radius:18px">${entries.length?avg:'—'}</span>
+      </div>`;
+    if(!entries.length){
+      h+=`<div style="font-size:12px;color:#9CA3AF;padding:4px 0">No feedback yet. <a href="#" onclick="event.preventDefault();switchModule('give')" style="color:#1D4ED8">Give feedback →</a></div>`;
+    } else {
+      h+=`<div class="dr-stat-row">
+        <div class="dr-stat"><div class="dr-stat-val">${avg}</div><div class="dr-stat-lbl">Avg</div></div>
+        <div class="dr-stat"><div class="dr-stat-val">${entries.length}</div><div class="dr-stat-lbl">Entries</div></div>
+        <div class="dr-stat"><div class="dr-stat-val">${topC.length}</div><div class="dr-stat-lbl">Comps</div></div>
+      </div>`;
+      if(topC.length) h+=`<div class="comp-tags" style="margin-bottom:7px">${topC.map(c=>compBadge(c)).join('')}</div>`;
+      entries.forEach(f=>{
+        const from=person(f.fromId);
+        const g=goals.find(x=>x.id===f.goalId)||drGoals.find(x=>x.id===f.goalId);
+        h+=`<div class="dr-comment">${avHtml(from,20)}<div style="flex:1;min-width:0">
+          <div style="font-size:11px;font-weight:600;color:#374151;display:flex;align-items:center;gap:5px">${from?.name||'—'} ${starsHtml(f.rating)}</div>
+          <div style="font-size:11.5px;color:#6B7280;margin-top:2px;line-height:1.5">${esc(f.text)}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">
+            ${f.comps?.map(c=>compBadge(c)).join('')||''}
+            ${g?`<div class="goal-link" style="font-size:10px">${ico('link',9,'#6D28D9')} ${esc(g.title.slice(0,28))}…</div>`:''}
+          </div>
+        </div></div>`;
+      });
+    }
+    // Quick cascade button per DR
+    h+=`<button onclick="switchModule('goals');setTimeout(()=>{cascadeState.selectedDRIds=new Set([${dr.id}]);renderRight();},50)" class="btn-sm btn-sm-s" style="margin-top:8px;width:100%;justify-content:center">${ico('cascade',11,'#374151')} Cascade goals to ${dr.name.split(' ')[0]}</button>`;
+    h+=`</div>`;
+  });
+  h+=`<button class="btn-sec" onclick="openExportModal()">${ico('submit',12,'#374151')} Export team report</button></div>`;
+  return h;
+}
+function openExportModal(){
+  openMdl(`<div class="modal-hdr"><span class="modal-title">Export team report</span><button class="modal-close" onclick="closeMdlDirect()">✕</button></div>
+    <div class="success-box"><div class="success-icon">📊</div><div class="success-title">Report ready</div><div class="success-sub">In production this generates a PDF/CSV for HR. Demo simulates the export.</div></div>
+    <div style="font-size:12.5px;color:#6B7280;line-height:1.8">
+      <strong style="color:#374151">Included in report:</strong><br>
+      • Average ratings for all ${myDRs().length} direct reports<br>
+      • All feedback comments with goal linkage and competency tags<br>
+      • Cascaded goal coverage per DR<br>
+      • Pending vs completed feedback request status<br>
+      • Comparison against team average
+    </div>
+    <button class="btn-primary" onclick="closeMdlDirect()">${ico('check',12,'#fff')} Done</button>`);
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════════════════════════════════════
+function openMdl(html){document.getElementById('modal-box').innerHTML=html;document.getElementById('modal-bg').classList.add('open');}
+function closeMdl(e){if(e.target.id==='modal-bg')closeMdlDirect();}
+function closeMdlDirect(){document.getElementById('modal-bg').classList.remove('open');}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MAIN RENDER + BOOT
+// ══════════════════════════════════════════════════════════════════════════════
+function render(){renderLeft();renderRight();}
+
+// Boot
+loggedInUserId=1; viewingAsId=1;
+buildPersonaDropdown();
+document.getElementById("persona-select").value="login-1";
+render();
+</script>
+</body>
+</html>
